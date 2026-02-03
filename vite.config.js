@@ -38,7 +38,10 @@ export default defineConfig({
       scss: {
         // 4. 官方文档核心：自动注入SCSS变量文件，和别名匹配为 ~/
         // 核心：用 fileURLToPath 生成绝对路径，替代 ~/ 别名
-        additionalData: `@use '${fileURLToPath(new URL('./src/styles/element/index.scss', import.meta.url)).replace(/\\/g, '/')}' as *;`,
+        // 自动导入定制化样式文件进行样式覆盖
+        additionalData: `
+          @use "@/styles/element/index.scss" as *;
+        `,
       },
     },
   },
