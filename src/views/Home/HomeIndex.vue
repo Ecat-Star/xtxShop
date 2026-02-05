@@ -1,4 +1,16 @@
+<script setup>
+import HomeBanner from './compotents/HomeBanner.vue'
+import HomeCategory from './compotents/HomeCategory.vue'
+import HomeHot from './compotents/HomeHot.vue'
+import HomeNew from './compotents/HomeNew.vue'
+import HomeProduct from './compotents/HomeProduct.vue'
+</script>
 <template>
-  <div>我是home页面</div>
-  <div style="height: 1200px;"></div>
+  <div class="container">
+    <HomeCategory></HomeCategory>
+    <HomeBanner></HomeBanner>
+  </div>
+  <HomeHot></HomeHot>
+  <HomeNew></HomeNew>
+  <HomeProduct></HomeProduct>
 </template>
