@@ -14,7 +14,6 @@ onMounted(() => categoryStore.getCategoryList())
     <LayoutNav></LayoutNav>
     <LayoutFixed></LayoutFixed>
     <LayoutHeader></LayoutHeader>
-    我是首页
     <router-view></router-view>
     <LayoutFooter></LayoutFooter>
   </div>

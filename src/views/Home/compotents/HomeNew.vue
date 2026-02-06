@@ -13,7 +13,7 @@ onMounted(getHomeNewList)
 <template>
   <HomePanel title="新鲜好物" subTitle="新鲜出炉 品质靠谱">
     <!-- 下面是插槽主体内容模版 -->
-    <template #main>
+    <div>
       <ul class="goods-list">
         <li v-for="item in homeNewList" :key="item.id">
           <RouterLink to="/">
@@ -23,7 +23,7 @@ onMounted(getHomeNewList)
           </RouterLink>
         </li>
       </ul>
-    </template>
+    </div>
   </HomePanel>
 </template>
 

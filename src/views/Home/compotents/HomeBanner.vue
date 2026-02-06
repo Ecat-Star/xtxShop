@@ -4,7 +4,6 @@ import { ref, onMounted } from 'vue'
 const homeBannerList = ref([])
 const getHomeBannerList = async () => {
   const res = await HomeBannerService()
-  console.log(res)
   homeBannerList.value = res.result
 }
 

@@ -11,7 +11,7 @@ onMounted(getHomeHotList)
 </script>
 <template>
   <HomePanel title="人气推荐" sub-title="人气爆款 不容错过">
-    <template #main>
+    <div>
       <ul class="goods-list">
         <li v-for="item in homeHotList" :key="item.id">
           <RouterLink to="/">
@@ -21,7 +21,7 @@ onMounted(getHomeHotList)
           </RouterLink>
         </li>
       </ul>
-    </template>
+    </div>
   </HomePanel>
 </template>
 
