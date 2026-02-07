@@ -1,14 +1,24 @@
 <script setup>
 import { CategoryService } from '@/apis/Category'
+import { HomeBannerService } from '@/apis/Home'
 import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 const route = useRoute()
+// 获取分类页数据
 const categoryData = ref({})
 const getCategoryData = async (id) => {
   const res = await CategoryService(id)
   categoryData.value = res.result
 }
 onMounted(() => getCategoryData(route.params.id))
+// 获取轮播图数据
+const homeBannerList = ref([])
+const getHomeBannerList = async (data) => {
+  const res = await HomeBannerService(data)
+  homeBannerList.value = res.result
+}
+
+onMounted(() => getHomeBannerList({ distributionSite: '2' }))
 </script>
 
 <template>
@@ -20,6 +30,14 @@ onMounted(() => getCategoryData(route.params.id))
           <el-breadcrumb-item :to="{ path: '/' }">首页</el-breadcrumb-item>
           <el-breadcrumb-item>{{ categoryData.name }}</el-breadcrumb-item>
         </el-breadcrumb>
+      </div>
+      <!-- 轮播图 -->
+      <div class="home-banner">
+        <el-carousel height="500px">
+          <el-carousel-item v-for="item in homeBannerList" :key="item.id">
+            <img :src="item.imgUrl" alt="" />
+          </el-carousel-item>
+        </el-carousel>
       </div>
     </div>
   </div>
@@ -100,6 +118,15 @@ onMounted(() => getCategoryData(route.params.id))
 
   .bread-container {
     padding: 25px 0;
+  }
+  .home-banner {
+    width: 1240px;
+    height: 500px;
+    margin: 0 auto;
+    img {
+      width: 100%;
+      height: 500px;
+    }
   }
 }
 </style>
