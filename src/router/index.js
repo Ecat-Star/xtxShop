@@ -10,7 +10,7 @@ const router = createRouter({
       redirect: '/home', // 新增重定向
       children: [
         { path: 'home', component: () => import('@/views/Home/HomeIndex.vue') },
-        { path: 'category', component: () => import('@/views/Category/CategoryIndex.vue') },
+        { path: 'category/:id', component: () => import('@/views/Category/CategoryIndex.vue') },
       ],
     },
   ],
