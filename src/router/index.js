@@ -11,6 +11,10 @@ const router = createRouter({
       children: [
         { path: 'home', component: () => import('@/views/Home/HomeIndex.vue') },
         { path: 'category/:id', component: () => import('@/views/Category/CategoryIndex.vue') },
+        {
+          path: 'category/subcategory/:id',
+          component: () => import('@/views/SubCategory/SubCategoryIndex.vue'),
+        },
       ],
     },
   ],
