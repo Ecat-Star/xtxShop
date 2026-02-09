@@ -3,11 +3,14 @@ import { CategoryService } from '@/apis/Category'
 import { HomeBannerService } from '@/apis/Home'
 import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
+import GoodsItem from '../Home/compotents/GoodsItem.vue'
 const route = useRoute()
-// 获取分类页数据
+// 获取二级分类页数据
 const categoryData = ref({})
 const getCategoryData = async (id) => {
   const res = await CategoryService(id)
+  console.log(res)
+
   categoryData.value = res.result
 }
 onMounted(() => getCategoryData(route.params.id))
@@ -38,6 +41,26 @@ onMounted(() => getHomeBannerList({ distributionSite: '2' }))
             <img :src="item.imgUrl" alt="" />
           </el-carousel-item>
         </el-carousel>
+      </div>
+      <!-- 渲染列表 -->
+      <div class="sub-list">
+        <h3>全部分类</h3>
+        <ul>
+          <li v-for="i in categoryData.children" :key="i.id">
+            <RouterLink to="/">
+              <img :src="i.picture" />
+              <p>{{ i.name }}</p>
+            </RouterLink>
+          </li>
+        </ul>
+      </div>
+      <div class="ref-goods" v-for="item in categoryData.children" :key="item.id">
+        <div class="head">
+          <h3>- {{ item.name }}-</h3>
+        </div>
+        <div class="body">
+          <GoodsItem v-for="good in item.goods" :good="good" :key="good.id"></GoodsItem>
+        </div>
       </div>
     </div>
   </div>
