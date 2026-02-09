@@ -2,18 +2,24 @@
 import { CategoryService } from '@/apis/Category'
 import { HomeBannerService } from '@/apis/Home'
 import { ref, onMounted } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, onBeforeRouteUpdate } from 'vue-router'
 import GoodsItem from '../Home/compotents/GoodsItem.vue'
+
 const route = useRoute()
 // 获取二级分类页数据
 const categoryData = ref({})
-const getCategoryData = async (id) => {
+//id给一个默认的id
+const getCategoryData = async (id = route.params.id) => {
   const res = await CategoryService(id)
-  console.log(res)
-
   categoryData.value = res.result
 }
-onMounted(() => getCategoryData(route.params.id))
+onMounted(() => getCategoryData())
+
+// 路由参数变化可以把接口重新发送，精细化控制
+onBeforeRouteUpdate((to) => {
+  // to可以拿到改变的路由参数对象
+  getCategoryData(to.params.id)
+})
 // 获取轮播图数据
 const homeBannerList = ref([])
 const getHomeBannerList = async (data) => {
