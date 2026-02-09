@@ -1,17 +1,28 @@
 <script setup>
+import { CategoryFilterService } from '@/apis/Category'
+import { ref, onMounted } from 'vue'
+import { useRoute } from 'vue-router'
+//获取面包屑
+const route = useRoute()
+const subCategoryData = ref({})
+const getSubCategoryData = async () => {
+  const res = await CategoryFilterService(route.params.id)
+  subCategoryData.value = res.result
+}
+onMounted(() => getSubCategoryData())
+// 获取渲染页
 
 
 </script>
 
 <template>
-  <div class="container ">
+  <div class="container">
     <!-- 面包屑 -->
     <div class="bread-container">
       <el-breadcrumb separator=">">
         <el-breadcrumb-item :to="{ path: '/' }">首页</el-breadcrumb-item>
-        <el-breadcrumb-item :to="{ path: '/' }">居家
-        </el-breadcrumb-item>
-        <el-breadcrumb-item>居家生活用品</el-breadcrumb-item>
+        <el-breadcrumb-item :to="{ path: `/category/${subCategoryData.parentId}` }">{{ subCategoryData.parentName }}</el-breadcrumb-item>
+        <el-breadcrumb-item>{{ subCategoryData.name }}</el-breadcrumb-item>
       </el-breadcrumb>
     </div>
     <div class="sub-container">
@@ -21,14 +32,11 @@
         <el-tab-pane label="评论最多" name="evaluateNum"></el-tab-pane>
       </el-tabs>
       <div class="body">
-         <!-- 商品列表-->
+        <!-- 商品列表-->
       </div>
     </div>
   </div>
-
 </template>
-
-
 
 <style lang="scss" scoped>
 .bread-container {
@@ -82,7 +90,5 @@
     display: flex;
     justify-content: center;
   }
-
-
 }
 </style>
