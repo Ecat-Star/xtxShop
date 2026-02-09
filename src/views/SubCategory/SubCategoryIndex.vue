@@ -1,7 +1,8 @@
 <script setup>
-import { CategoryFilterService } from '@/apis/Category'
+import { CategoryFilterService, SubCategoryService } from '@/apis/Category'
 import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
+import GoodsItem from '../Home/compotents/GoodsItem.vue'
 //获取面包屑
 const route = useRoute()
 const subCategoryData = ref({})
@@ -10,9 +11,21 @@ const getSubCategoryData = async () => {
   subCategoryData.value = res.result
 }
 onMounted(() => getSubCategoryData())
-// 获取渲染页
+// 获取基础列表数据渲染
+const goodList = ref([])
+const reqData = ref({
+  categoryId: route.params.id,
+  page: 1,
+  pageSize: 20,
+  sortField: 'publishTime',
+})
 
+const getGoodList = async () => {
+  const res = await SubCategoryService(reqData.value)
+  goodList.value = res.result.items
+}
 
+onMounted(() => getGoodList())
 </script>
 
 <template>
@@ -21,7 +34,9 @@ onMounted(() => getSubCategoryData())
     <div class="bread-container">
       <el-breadcrumb separator=">">
         <el-breadcrumb-item :to="{ path: '/' }">首页</el-breadcrumb-item>
-        <el-breadcrumb-item :to="{ path: `/category/${subCategoryData.parentId}` }">{{ subCategoryData.parentName }}</el-breadcrumb-item>
+        <el-breadcrumb-item :to="{ path: `/category/${subCategoryData.parentId}` }">{{
+          subCategoryData.parentName
+        }}</el-breadcrumb-item>
         <el-breadcrumb-item>{{ subCategoryData.name }}</el-breadcrumb-item>
       </el-breadcrumb>
     </div>
@@ -32,7 +47,7 @@ onMounted(() => getSubCategoryData())
         <el-tab-pane label="评论最多" name="evaluateNum"></el-tab-pane>
       </el-tabs>
       <div class="body">
-        <!-- 商品列表-->
+        <GoodsItem v-for="item in goodList" :key="item.id" :good="item"></GoodsItem>
       </div>
     </div>
   </div>
