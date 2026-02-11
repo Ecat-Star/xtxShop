@@ -118,8 +118,8 @@ onMounted(() => getGoods())
             </div>
             <!-- 24热榜+专题推荐 -->
             <div class="goods-aside">
-              <HotRank></HotRank>
-              <HotRank></HotRank>
+              <HotRank :hot-type="1"></HotRank>
+              <HotRank :hot-type="2"></HotRank>
             </div>
           </div>
         </div>
