@@ -27,4 +27,10 @@ export default defineConfig([
   ...pluginOxlint.buildFromOxlintConfigFile('.oxlintrc.json'),
 
   skipFormatting,
+  // 👇 新增：关闭多单词组件名检查
+  {
+    rules: {
+      'vue/multi-word-component-names': 'off',
+    },
+  },
 ])

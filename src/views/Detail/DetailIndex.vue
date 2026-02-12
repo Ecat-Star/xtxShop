@@ -3,7 +3,7 @@ import { DetailService } from '@/apis/Detail'
 import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import HotRank from './compotents/HotRank.vue'
-import MainIndex from '@/components/MainIndex.vue'
+import XtxImgView from '@/components/imgView/index.vue'
 import XtxSku from '@/components/XtxSku/index.vue'
 const route = useRoute()
 const goods = ref({})
@@ -44,7 +44,7 @@ const skuChange = (sku) => {
           <div class="goods-info">
             <div class="media">
               <!-- 图片预览区 -->
-              <MainIndex :image-list="goods.mainPictures"></MainIndex>
+              <XtxImgView :image-list="goods.mainPictures"></XtxImgView>
               <!-- 统计数量 -->
               <ul class="goods-sales">
                 <li>
