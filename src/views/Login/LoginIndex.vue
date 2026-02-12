@@ -1,10 +1,15 @@
 <script setup>
 import { ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { ElMessage } from 'element-plus'
+import { useUserStore } from '@/stores/user'
+const router = useRouter()
+const userStore = useUserStore()
 // 表单数据对象
 const userInfo = ref({
-  account: '1311111111',
+  account: 'xiaotuxian001',
   password: '123456',
-  agree: true,
+  agree: false,
 })
 
 // 规则数据对象
@@ -21,6 +26,19 @@ const rules = {
       },
     },
   ],
+}
+
+// 统一进行登录校验
+const RefForm = ref(null)
+const doLogin = () => {
+  const { account, password } = userInfo.value
+  RefForm.value.validate(async (valid) => {
+    if (valid) {
+      await userStore.getUserInfo({ account, password })
+      ElMessage.success('登录成功')
+      router.replace({ path: '/' })
+    }
+  })
 }
 </script>
 
@@ -51,6 +69,7 @@ const rules = {
               label-position="right"
               label-width="60px"
               status-icon
+              ref="RefForm"
             >
               <el-form-item prop="account" label="账户">
                 <el-input v-model="userInfo.account" />
@@ -63,7 +82,7 @@ const rules = {
                   我已同意隐私条款和服务条款
                 </el-checkbox>
               </el-form-item>
-              <el-button size="large" class="subBtn">点击登录</el-button>
+              <el-button @click="doLogin" size="large" class="subBtn">点击登录</el-button>
             </el-form>
           </div>
         </div>

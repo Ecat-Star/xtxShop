@@ -1,4 +1,5 @@
 import axios from 'axios'
+import { ElMessage } from 'element-plus'
 
 const httpInstance = axios.create({
   // 基地址与超时时间
@@ -18,6 +19,8 @@ httpInstance.interceptors.request.use(
 httpInstance.interceptors.response.use(
   (res) => res.data,
   (e) => {
+    // 统一错误提示
+    ElMessage.warning(e.response.data.message)
     return Promise.reject(e)
   },
 )
