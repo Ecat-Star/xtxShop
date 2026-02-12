@@ -4,6 +4,7 @@ import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import HotRank from './compotents/HotRank.vue'
 import MainIndex from '@/components/MainIndex.vue'
+import XtxSku from '@/components/XtxSku/index.vue'
 const route = useRoute()
 const goods = ref({})
 const getGoods = async () => {
@@ -11,6 +12,10 @@ const getGoods = async () => {
   goods.value = res.result
 }
 onMounted(() => getGoods())
+// 使用sku组件
+const skuChange = (sku) => {
+  console.log(sku)
+}
 </script>
 
 <template>
@@ -39,7 +44,7 @@ onMounted(() => getGoods())
           <div class="goods-info">
             <div class="media">
               <!-- 图片预览区 -->
-              <MainIndex></MainIndex>
+              <MainIndex :image-list="goods.mainPictures"></MainIndex>
               <!-- 统计数量 -->
               <ul class="goods-sales">
                 <li>
@@ -59,7 +64,7 @@ onMounted(() => getGoods())
                 </li>
                 <li>
                   <p>品牌信息</p>
-                  <p>{{ goods.brand?.name }}因为接口传回的brand为null，所以品牌名称暂无</p>
+                  <p>{{ goods.brand?.name }}</p>
                   <p><i class="iconfont icon-dynamic-filling"></i>品牌主页</p>
                 </li>
               </ul>
@@ -88,7 +93,7 @@ onMounted(() => getGoods())
                 </dl>
               </div>
               <!-- sku组件 -->
-
+              <XtxSku :goods="goods" @change="skuChange"></XtxSku>
               <!-- 数据组件 -->
 
               <!-- 按钮组件 -->
