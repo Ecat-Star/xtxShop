@@ -16,6 +16,11 @@ export const useCartStore = defineStore(
         cartList.value.push(goods)
       }
     }
+    // 删除购物车
+    const delCart = (skuId) => {
+      // 保留除了匹配项的数
+      cartList.value = cartList.value.filter((item) => item.skuId != skuId)
+    }
     // 计算属性
     // allcount
     // allPrice
@@ -26,6 +31,7 @@ export const useCartStore = defineStore(
     return {
       cartList,
       addCart,
+      delCart,
       allCount,
       allPrice,
     }
