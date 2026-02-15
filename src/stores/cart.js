@@ -18,13 +18,20 @@ export const useCartStore = defineStore(
     }
     // 删除购物车
     const delCart = (skuId) => {
-      // 保留除了匹配项的数
+      // 1.保留除了匹配项的数
       cartList.value = cartList.value.filter((item) => item.skuId != skuId)
     }
-    // 单选回调
+    // 单选功能
     const singelCheck = (i, selected) => {
       const item = cartList.value.find((item) => item.skuId === i.skuId)
       item.selected = selected
+    }
+    // 全选功能
+    // 1.单选决定全选
+    const isAll = computed(() => cartList.value.every((item) => item.selected === true))
+    // 2.全选决定单选
+    const allCheck = (selected) => {
+      cartList.value.forEach((item) => (item.selected = selected))
     }
     // 计算属性
     // allcount
@@ -38,8 +45,10 @@ export const useCartStore = defineStore(
       addCart,
       delCart,
       singelCheck,
+      allCheck,
       allCount,
       allPrice,
+      isAll,
     }
   },
   {

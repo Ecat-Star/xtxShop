@@ -5,6 +5,10 @@ const cartStore = useCartStore()
 const singelCheck = (i, selected) => {
   cartStore.singelCheck(i, selected)
 }
+// 全选功能
+const allCheck = (selected) => {
+  cartStore.allCheck(selected)
+}
 </script>
 
 <template>
@@ -15,7 +19,7 @@ const singelCheck = (i, selected) => {
           <thead>
             <tr>
               <th width="120">
-                <el-checkbox />
+                <el-checkbox :model-value="cartStore.isAll" @change="allCheck" />
               </th>
               <th width="400">商品信息</th>
               <th width="220">单价</th>
