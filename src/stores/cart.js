@@ -1,6 +1,6 @@
 // 封装购物车模块
 import { defineStore } from 'pinia'
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 
 export const useCartStore = defineStore(
   'cart',
@@ -16,9 +16,18 @@ export const useCartStore = defineStore(
         cartList.value.push(goods)
       }
     }
+    // 计算属性
+    // allcount
+    // allPrice
+    const allCount = computed(() => cartList.value.reduce((sum, item) => item.count + sum, 0))
+    const allPrice = computed(() =>
+      cartList.value.reduce((sum, item) => item.count * item.price + sum, 0),
+    )
     return {
       cartList,
       addCart,
+      allCount,
+      allPrice,
     }
   },
   {
