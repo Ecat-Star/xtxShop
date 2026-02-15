@@ -2,7 +2,7 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import { useUserStore } from './user'
-import { getCartListService, addCartService } from '@/apis/Cart'
+import { getCartListService, addCartService, delCartListService } from '@/apis/Cart'
 
 export const useCartStore = defineStore(
   'cart',
@@ -11,14 +11,18 @@ export const useCartStore = defineStore(
     const isLogin = computed(() => userStore.userInfo.token)
     // 购物车数据
     const cartList = ref([])
+    // 获取购物车列表并应用到购物车数据
+    const updataNewList = async () => {
+      const res = await getCartListService()
+      cartList.value = res.result
+    }
     // 添加购物车
     const addCart = async (goods) => {
       const { skuId, count } = goods
       if (isLogin.value) {
         // 已登录走接口逻辑
         await addCartService({ skuId, count })
-        const res = await getCartListService()
-        cartList.value = res.result
+        updataNewList()
       } else {
         // 未登录走本地逻辑
         const item = cartList.value.find((item) => item.skuId === goods.skuId)
@@ -29,12 +33,23 @@ export const useCartStore = defineStore(
         }
       }
     }
-
-    // 删除购物车
-    const delCart = (skuId) => {
-      // 1.保留除了匹配项的数
-      cartList.value = cartList.value.filter((item) => item.skuId != skuId)
+    // 清除购物车数据
+    const clearCart = () => {
+      cartList.value = []
     }
+    // 删除购物车
+    const delCart = async (skuId) => {
+      if (isLogin.value) {
+        // 已登录走接口逻辑
+        await delCartListService([skuId])
+        updataNewList()
+      } else {
+        // 未登录走本地逻辑
+        // 1.保留除了匹配项的数
+        cartList.value = cartList.value.filter((item) => item.skuId != skuId)
+      }
+    }
+
     // 单选功能
     const singelCheck = (i, selected) => {
       const item = cartList.value.find((item) => item.skuId === i.skuId)
@@ -54,6 +69,7 @@ export const useCartStore = defineStore(
     const allPrice = computed(() =>
       cartList.value.reduce((sum, item) => item.count * item.price + sum, 0),
     )
+
     const selectedCount = computed(() =>
       cartList.value.filter((item) => item.selected).reduce((sum, item) => item.count + sum, 0),
     )
@@ -69,6 +85,8 @@ export const useCartStore = defineStore(
       delCart,
       singelCheck,
       allCheck,
+      clearCart,
+      updataNewList,
       allCount,
       allPrice,
       isAll,
