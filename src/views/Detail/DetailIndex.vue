@@ -2,9 +2,12 @@
 import { DetailService } from '@/apis/Detail'
 import { ref, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
+import { useCartStore } from '@/stores/cart'
 import HotRank from './compotents/HotRank.vue'
 import XtxImgView from '@/components/imgView/index.vue'
 import XtxSku from '@/components/XtxSku/index.vue'
+import { ElMessage } from 'element-plus'
+const cartStore = useCartStore()
 const route = useRoute()
 const goods = ref({})
 const getGoods = async () => {
@@ -13,8 +16,31 @@ const getGoods = async () => {
 }
 onMounted(() => getGoods())
 // 使用sku组件
+let skuObj = {}
 const skuChange = (sku) => {
-  console.log(sku)
+  skuObj = sku
+}
+// count
+const count = ref(1)
+const countChange = (count) => {
+  console.log(count)
+}
+// 添加购物车
+const addCart = () => {
+  if (skuObj.skuId) {
+    cartStore.addCart({
+      id: goods.value.id,
+      name: goods.value.name,
+      picture: goods.value.mainPictures[0],
+      price: goods.value.price,
+      count: count.value,
+      skuId: skuObj.skuId,
+      attrsText: skuObj.specsText,
+      selected: true,
+    })
+  } else {
+    ElMessage.warning('请选择规格')
+  }
 }
 </script>
 
@@ -95,10 +121,10 @@ const skuChange = (sku) => {
               <!-- sku组件 -->
               <XtxSku :goods="goods" @change="skuChange"></XtxSku>
               <!-- 数据组件 -->
-
+              <el-input-number v-model="count" @change="countChange"></el-input-number>
               <!-- 按钮组件 -->
               <div>
-                <el-button size="large" class="btn"> 加入购物车 </el-button>
+                <el-button @click="addCart" size="large" class="btn"> 加入购物车 </el-button>
               </div>
             </div>
           </div>
