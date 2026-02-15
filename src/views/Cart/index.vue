@@ -1,6 +1,10 @@
 <script setup>
 import { useCartStore } from '@/stores/cart'
 const cartStore = useCartStore()
+// 单选回调
+const singelCheck = (i, selected) => {
+  cartStore.singelCheck(i, selected)
+}
 </script>
 
 <template>
@@ -24,7 +28,10 @@ const cartStore = useCartStore()
           <tbody>
             <tr v-for="i in cartStore.cartList" :key="i.id">
               <td>
-                <el-checkbox />
+                <el-checkbox
+                  :model-value="i.selected"
+                  @change="(selected) => singelCheck(i, selected)"
+                />
               </td>
               <td>
                 <div class="goods">

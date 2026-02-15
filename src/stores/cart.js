@@ -21,6 +21,11 @@ export const useCartStore = defineStore(
       // 保留除了匹配项的数
       cartList.value = cartList.value.filter((item) => item.skuId != skuId)
     }
+    // 单选回调
+    const singelCheck = (i, selected) => {
+      const item = cartList.value.find((item) => item.skuId === i.skuId)
+      item.selected = selected
+    }
     // 计算属性
     // allcount
     // allPrice
@@ -32,6 +37,7 @@ export const useCartStore = defineStore(
       cartList,
       addCart,
       delCart,
+      singelCheck,
       allCount,
       allPrice,
     }
