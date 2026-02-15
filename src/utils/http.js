@@ -1,6 +1,7 @@
 import axios from 'axios'
 import { ElMessage } from 'element-plus'
 import { useUserStore } from '@/stores/user'
+import router from '@/router'
 
 const httpInstance = axios.create({
   // 基地址与超时时间
@@ -29,6 +30,12 @@ httpInstance.interceptors.response.use(
   (e) => {
     // 统一错误提示
     ElMessage.warning(e.response.data.message)
+    // token失效401拦截处理
+    if (e.response.status === 401) {
+      const userStore = useUserStore()
+      userStore.clearUserInfo()
+      router.push('/login')
+    }
     return Promise.reject(e)
   },
 )
