@@ -40,6 +40,14 @@ export const useCartStore = defineStore(
     const allPrice = computed(() =>
       cartList.value.reduce((sum, item) => item.count * item.price + sum, 0),
     )
+    const selectedCount = computed(() =>
+      cartList.value.filter((item) => item.selected).reduce((sum, item) => item.count + sum, 0),
+    )
+    const selectedPrice = computed(() =>
+      cartList.value
+        .filter((item) => item.selected)
+        .reduce((sum, item) => item.count * item.price + sum, 0),
+    )
     return {
       cartList,
       addCart,
@@ -49,6 +57,8 @@ export const useCartStore = defineStore(
       allCount,
       allPrice,
       isAll,
+      selectedCount,
+      selectedPrice,
     }
   },
   {
