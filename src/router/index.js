@@ -18,6 +18,7 @@ const router = createRouter({
         },
         { path: 'detail/:id', component: () => import('@/views/Detail/DetailIndex.vue') },
         { path: 'cart', component: () => import('@/views/Cart/index.vue') },
+        { path: 'checkout', component: () => import('@/views/Checkout/index.vue') },
       ],
     },
   ],
