@@ -1,6 +1,10 @@
 <script setup>
 import { ref, onMounted } from 'vue'
-import { CheckoutPageService } from '@/apis/Checkout'
+import { CheckoutPageService, orderService } from '@/apis/Checkout'
+import { useRouter } from 'vue-router'
+import { useCartStore } from '@/stores/cart'
+const cartStore = useCartStore()
+const router = useRouter()
 const checkInfo = ref({}) // 订单对象
 const curAddress = ref({}) // 地址对象
 const getcheckInfo = async () => {
@@ -22,6 +26,28 @@ const getNowAddresses = (item) => {
 const comfirm = () => {
   curAddress.value = nowAddresses.value
   showDialog.value = false
+}
+const postOrder = async () => {
+  const res = await orderService({
+    deliveryTimeType: 1,
+    payType: 1,
+    payChannel: 1,
+    buyerMessage: '',
+    goods: checkInfo.value.goods.map((item) => {
+      return {
+        skuId: item.skuId,
+        count: item.count,
+      }
+    }),
+    addressId: curAddress.value.id,
+  })
+  const orderId = res.result.id
+  router.push({
+    path: '/pay',
+    query: { id: orderId },
+  })
+  // 
+  cartStore.updataNewList()
 }
 </script>
 
@@ -121,7 +147,7 @@ const comfirm = () => {
         </div>
         <!-- 提交订单 -->
         <div class="submit">
-          <el-button type="primary" size="large">提交订单</el-button>
+          <el-button @click="postOrder" type="primary" size="large">提交订单</el-button>
         </div>
       </div>
     </div>
